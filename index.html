@@ -4,76 +4,172 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>GrabKit · 多站点工具</title>
-<meta name="description" content="萌玩ACG / 搜书吧 / 尚香书院 多站点用户脚本。头像悬浮球菜单，按站点自动显示可用功能。">
+<meta name="description" content="萌玩ACG / 搜书吧 / 尚香书院 多站点用户脚本。头像悬浮球菜单，按站点自动显示可用功能。附完整安装教程。">
 <meta name="theme-color" content="#070a12">
 <style>
 :root{
   --bg:#070a12;--bg2:#0d1220;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);
   --txt:#e7eefb;--dim:#8b99b4;--accent:#7c83ff;--cy:#22d3ee;--ok:#3ddc97;--warn:#ffc857;
+  --r:15px;
+  /* 8 的倍数间距体系 */
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
+body{overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{
   background:
     radial-gradient(900px 560px at 80% -10%,#1b2440 0%,transparent 62%),
     radial-gradient(760px 480px at 10% 108%,#12233a 0%,transparent 60%),
     linear-gradient(165deg,var(--bg),var(--bg2) 55%,#060911);
+  background-attachment:fixed;
   color:var(--txt);
   font:15px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
   -webkit-font-smoothing:antialiased;
 }
-.wrap{max-width:920px;margin:0 auto;padding:56px 20px 72px}
+.wrap{max-width:960px;margin:0 auto;padding:var(--s5) 20px var(--s6)}
 
-/* ---------- Hero ---------- */
-.hero{text-align:center;margin-bottom:44px}
-.mark{width:72px;height:72px;margin:0 auto 22px;border-radius:22px;display:grid;place-items:center;
-  font-size:32px;background:linear-gradient(140deg,rgba(124,131,255,.30),rgba(34,211,238,.12));
+/* ============ 顶部导航 ============ */
+.nav{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+  background:rgba(7,10,18,.72);border-bottom:1px solid var(--line);
+}
+.nav-in{max-width:960px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:6px}
+.nav-logo{display:flex;align-items:center;gap:8px;font-weight:680;font-size:14px;
+  color:var(--txt);text-decoration:none;margin-right:auto;white-space:nowrap;flex:0 0 auto}
+.nav-logo i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-style:normal;
+  background:linear-gradient(140deg,rgba(124,131,255,.32),rgba(34,211,238,.14));
+  border:1px solid rgba(124,131,255,.4)}
+/* min-width:0 很关键：否则 flex 子项不会收缩，会把整个页面撑出横向滚动 */
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1 1 auto;justify-content:flex-end}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  font-size:13px;color:var(--dim);text-decoration:none;padding:7px 12px;border-radius:9px;
+  white-space:nowrap;transition:color .16s,background .16s
+}
+.nav-links a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
+.nav-links a.on{color:#fff;background:rgba(124,131,255,.18);box-shadow:0 0 0 1px rgba(124,131,255,.3) inset}
+
+/* ============ Hero ============ */
+.hero{text-align:center;padding:var(--s5) 0 var(--s4)}
+.mark{width:76px;height:76px;margin:0 auto var(--s3);border-radius:24px;display:grid;place-items:center;
+  font-size:34px;background:linear-gradient(140deg,rgba(124,131,255,.30),rgba(34,211,238,.12));
   border:1px solid rgba(124,131,255,.38);
   box-shadow:0 20px 54px -24px rgba(124,131,255,.95),0 1px 0 rgba(255,255,255,.14) inset}
-h1{font-size:clamp(27px,5vw,40px);margin:0 0 14px;letter-spacing:-.5px;font-weight:680;line-height:1.22}
+h1{font-size:clamp(28px,5vw,42px);margin:0 0 var(--s2);letter-spacing:-.6px;font-weight:700;line-height:1.2}
 h1 em{font-style:normal;background:linear-gradient(100deg,#9aa0ff,#5ce1e6);
   -webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--dim);font-size:15px;max-width:560px;margin:0 auto 26px;line-height:1.75}
-.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
-.chip{font:12px/1 ui-monospace,Consolas,monospace;padding:8px 13px;border-radius:999px;
-  background:rgba(255,255,255,.05);border:1px solid var(--line);color:#a9b6cf;white-space:nowrap}
-.chip b{color:var(--ok);font-weight:600}
-.chip.ver{background:rgba(124,131,255,.13);border-color:rgba(124,131,255,.36);color:#c8cfff}
-.chip.ver b{color:#e0e5ff}
+.sub{color:var(--dim);font-size:15px;max-width:580px;margin:0 auto var(--s3);line-height:1.78}
 
-.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* 版本信息条 */
+.meta{display:inline-flex;align-items:center;gap:0;flex-wrap:wrap;justify-content:center;
+  padding:6px;border-radius:999px;background:rgba(255,255,255,.04);
+  border:1px solid var(--line);margin-bottom:var(--s3);font-size:12.5px}
+.meta .m{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;color:#a9b6cf;
+  font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+.meta .m+.m{border-left:1px solid var(--line)}
+.meta .m b{color:#c8cfff;font-weight:600}
+.meta .m.ok{color:var(--ok)}
+
+/* 主按钮 */
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:var(--s1)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  padding:15px 30px;border-radius:15px;font-size:15.5px;font-weight:660;text-decoration:none;
-  transition:transform .16s cubic-bezier(.2,.9,.2,1),box-shadow .22s,filter .16s;border:0;cursor:pointer}
+  padding:15px 32px;border-radius:var(--r);font-size:15.5px;font-weight:660;text-decoration:none;
+  transition:transform .16s cubic-bezier(.2,.9,.2,1),box-shadow .22s,filter .16s;
+  border:0;cursor:pointer;font-family:inherit}
 .btn-primary{color:#080c15;background:linear-gradient(135deg,#9aa0ff,#5ce1e6);
   box-shadow:0 18px 44px -18px rgba(124,131,255,.95),0 1px 0 rgba(255,255,255,.42) inset}
 .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.05);
   box-shadow:0 24px 54px -20px rgba(124,131,255,1)}
 .btn-ghost{color:#c2cbe0;background:rgba(255,255,255,.05);border:1px solid var(--line)}
 .btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.09);color:#fff}
-.hint{margin-top:16px;font-size:13px;color:var(--dim)}
+.hint{margin-top:var(--s2);font-size:13px;color:var(--dim)}
 .hint b{color:var(--warn)}
 
-/* ---------- 通用 ---------- */
-section{margin:52px 0}
-h2{font-size:19px;font-weight:660;margin:0 0 6px;letter-spacing:-.2px;display:flex;align-items:center;gap:9px}
-h2 .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
-.sec-sub{color:var(--dim);font-size:13.5px;margin:0 0 20px}
+/* ============ 通用 ============ */
+section{margin:var(--s6) 0;scroll-margin-top:76px}
+h2{font-size:20px;font-weight:670;margin:0 0 6px;letter-spacing:-.2px;display:flex;align-items:center;gap:9px}
+h2 .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);flex:0 0 auto}
+.sec-sub{color:var(--dim);font-size:13.5px;margin:0 0 var(--s3)}
 
-/* ---------- 站点卡 ---------- */
-.site{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:15px;
-  border:1px solid var(--line);background:rgba(255,255,255,.028);margin-bottom:10px;
-  transition:border-color .2s,background .2s,transform .16s}
-.site:hover{border-color:rgba(124,131,255,.34);background:rgba(124,131,255,.055);transform:translateX(2px)}
+/* 进入视口淡入 */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.9,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ 安装教程 ============ */
+.tabs{display:flex;gap:6px;padding:5px;border-radius:12px;background:rgba(255,255,255,.04);
+  border:1px solid var(--line);margin-bottom:var(--s3);width:fit-content;max-width:100%;overflow-x:auto}
+.tabs button{
+  border:0;background:transparent;color:var(--dim);font-family:inherit;font-size:13px;font-weight:600;
+  padding:8px 16px;border-radius:9px;cursor:pointer;white-space:nowrap;transition:.16s
+}
+.tabs button:hover{color:var(--txt)}
+.tabs button.on{background:rgba(124,131,255,.2);color:#fff;box-shadow:0 0 0 1px rgba(124,131,255,.35) inset}
+
+.steps{display:grid;gap:10px}
+.step{
+  display:flex;gap:var(--s2);padding:18px;border-radius:var(--r);
+  background:rgba(255,255,255,.028);border:1px solid var(--line);
+  transition:border-color .2s,background .2s,transform .16s,box-shadow .22s
+}
+.step:hover{border-color:rgba(124,131,255,.34);background:rgba(124,131,255,.055);
+  transform:translateY(-2px);box-shadow:0 0 0 1px rgba(124,131,255,.35)}
+.step .no{
+  flex:0 0 auto;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+  font:700 13px/1 ui-monospace,Consolas,monospace;color:#0a0e17;
+  background:linear-gradient(135deg,#9aa0ff,#5ce1e6);
+  box-shadow:0 8px 20px -8px rgba(124,131,255,.9)
+}
+.step .bd{flex:1;min-width:0}
+.step b{display:block;font-size:14.5px;margin-bottom:4px}
+.step p{margin:0;color:var(--dim);font-size:13.2px;line-height:1.75}
+.step p+p{margin-top:6px}
+.step code{background:rgba(124,131,255,.14);color:#c8cfff;padding:1px 6px;border-radius:4px;
+  font:12.2px ui-monospace,Consolas,monospace;word-break:break-all}
+
+/* 截图位：有图显示成 16:9，没图就收缩成一条占位提示 */
+.shot{margin-top:10px;border-radius:11px;overflow:hidden;border:1px solid var(--line);
+  background:rgba(0,0,0,.3);position:relative;aspect-ratio:16/9;max-height:190px;
+  display:grid;place-items:center}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot .ph{display:none;color:#5a6785;font-size:11.5px;text-align:center;padding:0 16px;
+  font-family:ui-monospace,Consolas,monospace;line-height:1.55}
+.shot.noimg .ph{display:block}
+.shot.noimg{aspect-ratio:auto;height:52px;border-style:dashed;background:rgba(255,255,255,.015)}
+
+/* ============ 站点卡 ============ */
+.site{border:1px solid var(--line);background:rgba(255,255,255,.028);border-radius:var(--r);
+  margin-bottom:10px;overflow:hidden;transition:border-color .2s,background .2s,box-shadow .22s}
+.site:hover{border-color:rgba(124,131,255,.34);box-shadow:0 0 0 1px rgba(124,131,255,.26)}
+.site-hd{display:flex;align-items:flex-start;gap:14px;padding:16px 18px}
 .site .ic{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;
   background:rgba(124,131,255,.15);border:1px solid rgba(124,131,255,.3)}
 .site .tx{flex:1;min-width:0}
 .site b{display:block;font-size:14.5px;margin-bottom:3px}
-.site span{color:var(--dim);font-size:13px;line-height:1.6}
+.site .tx>span{color:var(--dim);font-size:13px;line-height:1.6}
 .site .tag{flex:0 0 auto;font-size:10.5px;padding:4px 9px;border-radius:999px;align-self:center;
   background:rgba(61,220,151,.12);border:1px solid rgba(61,220,151,.32);color:var(--ok);white-space:nowrap}
 
-/* ---------- 更新日志 ---------- */
+.howto{border-top:1px solid var(--line);padding:0}
+.howto summary{cursor:pointer;list-style:none;padding:11px 18px;font-size:13px;font-weight:600;
+  color:#a9b6cf;display:flex;justify-content:space-between;align-items:center;transition:.16s}
+.howto summary::-webkit-details-marker{display:none}
+.howto summary:hover{background:rgba(255,255,255,.03);color:#fff}
+.howto summary::after{content:'展开 ▾';font-size:11px;color:var(--accent);font-weight:400}
+.howto[open] summary::after{content:'收起 ▴'}
+.howto .bd{padding:0 18px 16px}
+.howto ol{margin:0;padding-left:19px;color:var(--dim);font-size:13.2px;line-height:1.9}
+.howto ol li{margin-bottom:3px}
+.howto .note{margin-top:10px;padding:9px 12px;border-radius:9px;font-size:12.4px;line-height:1.7;
+  background:rgba(255,200,87,.09);border:1px solid rgba(255,200,87,.28);color:#ffd77a}
+.howto .note.r{background:rgba(255,110,110,.09);border-color:rgba(255,110,110,.28);color:#ffb3b3}
+.howto .note b{color:inherit;font-weight:700}
+.howto code{background:rgba(124,131,255,.14);color:#c8cfff;padding:1px 6px;border-radius:4px;
+  font:12.2px ui-monospace,Consolas,monospace;word-break:break-all}
+
+/* ============ 更新日志 ============ */
 .log{border-left:2px solid rgba(124,131,255,.26);padding-left:22px;margin-left:8px}
 .item{position:relative;margin-bottom:22px}
 .item:last-child{margin-bottom:0}
@@ -90,49 +186,89 @@ h2 .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shad
 .item ul li{margin-bottom:2px}
 .empty{color:var(--dim);font-size:13.5px;padding:16px 0}
 
-/* ---------- FAQ ---------- */
-details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;
+/* ============ FAQ ============ */
+details.faq{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;
   background:rgba(255,255,255,.024);transition:border-color .2s,background .2s}
-details[open]{border-color:rgba(124,131,255,.32);background:rgba(124,131,255,.04)}
-summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none;
+details.faq[open]{border-color:rgba(124,131,255,.32);background:rgba(124,131,255,.04)}
+details.faq summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none;
   display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
-summary::-webkit-details-marker{display:none}
-summary::after{content:'+';color:var(--accent);font-weight:400;font-size:20px;line-height:1;
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:'+';color:var(--accent);font-weight:400;font-size:20px;line-height:1;
   flex:0 0 auto;transition:transform .2s}
-details[open] summary::after{content:'−'}
-details p{margin:13px 0 0;color:var(--dim);font-size:13.5px;line-height:1.82}
-details strong{color:#c8d2e6}
-code{background:rgba(124,131,255,.14);color:#c8cfff;padding:2px 7px;border-radius:5px;
+details.faq[open] summary::after{content:'−'}
+details.faq p{margin:13px 0 0;color:var(--dim);font-size:13.5px;line-height:1.82}
+details.faq strong{color:#c8d2e6}
+details.faq code{background:rgba(124,131,255,.14);color:#c8cfff;padding:2px 7px;border-radius:5px;
   font:12.5px ui-monospace,Consolas,monospace;word-break:break-all}
 
-/* ---------- 免责 ---------- */
+/* ============ 免责 ============ */
 .warnbox{padding:15px 17px;border-radius:13px;margin-bottom:11px;font-size:13.2px;line-height:1.8;font-weight:600}
 .warnbox.y{background:rgba(255,200,87,.10);border:1px solid rgba(255,200,87,.34);color:#ffd77a}
 .warnbox.r{background:rgba(255,110,110,.10);border:1px solid rgba(255,110,110,.34);color:#ffb3b3}
 .legal{color:var(--dim);font-size:13px;margin-top:14px;line-height:1.85}
 
-/* ---------- Footer ---------- */
-footer{text-align:center;color:#4e5a72;font-size:12.5px;margin-top:60px;padding-top:26px;
+/* ============ Footer ============ */
+footer{text-align:center;color:#4e5a72;font-size:12.5px;margin-top:var(--s6);padding-top:26px;
   border-top:1px solid var(--line);line-height:2}
 footer a{color:#6b7a99;text-decoration:none;transition:color .16s}
 footer a:hover{color:var(--accent)}
+
+/* ============ Toast ============ */
 .toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,14px);opacity:0;
   padding:11px 20px;border-radius:11px;font-size:13.5px;font-weight:600;
   background:rgba(20,60,45,.97);border:1px solid rgba(61,220,151,.5);color:#eafff5;
   box-shadow:0 18px 46px -18px #000;pointer-events:none;transition:.24s;z-index:99}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ============ 响应式 ============ */
+@media(max-width:1024px){
+  .wrap{max-width:100%}
+}
+@media(max-width:768px){
+  .wrap{padding:var(--s4) 18px var(--s5)}
+  .nav-in{padding:8px 14px}
+  .nav-logo span{display:none}
+  section{margin:var(--s5) 0}
+  .meta{font-size:11.5px}
+  .meta .m{padding:5px 10px}
+}
 @media(max-width:520px){
-  .wrap{padding:38px 16px 60px}
-  .mark{width:60px;height:60px;font-size:27px;border-radius:18px}
+  .wrap{padding:var(--s3) 14px var(--s5)}
+  .mark{width:62px;height:62px;font-size:28px;border-radius:19px}
   .btn{padding:14px 22px;font-size:14.5px;width:100%}
   .cta{flex-direction:column}
-  .site{padding:14px}
+  .meta{flex-direction:column;border-radius:14px;padding:8px}
+  .meta .m+.m{border-left:0;border-top:1px solid var(--line);width:100%;justify-content:center}
   .site .tag{display:none}
+  .step{padding:14px;gap:12px}
+  .shot{max-height:150px}
+  .shot.noimg{height:46px}
+  .step .no{width:26px;height:26px;border-radius:8px;font-size:12px}
+  h2{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
+
+<!-- ========== 顶部导航 ========== -->
+<nav class="nav">
+  <div class="nav-in">
+    <a class="nav-logo" href="#top"><i>🧰</i><span>GrabKit</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#guide">安装教程</a>
+      <a href="#sites">功能</a>
+      <a href="#changelog">更新日志</a>
+      <a href="#faq">常见问题</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
 
   <!-- ========== Hero ========== -->
   <div class="hero">
@@ -143,54 +279,109 @@ footer a:hover{color:var(--accent)}
       萌玩ACG 会员直链 · Discuz 附件直链 · 尚香书院签到与金币
     </p>
 
-    <div class="chips">
-      <span class="chip ver">当前版本 <b id="ver">…</b></span>
-      <span class="chip" id="updated">更新于 …</span>
-      <span class="chip">单文件 · 不收集数据</span>
+    <div class="meta">
+      <span class="m">当前版本 <b id="ver">…</b></span>
+      <span class="m" id="updated">更新于 …</span>
+      <span class="m ok">单文件 · 不收集数据</span>
     </div>
 
     <div class="cta">
       <a class="btn btn-primary" id="install" href="GrabKit.user.js">⬇ 立即安装</a>
       <button class="btn btn-ghost" id="copyBtn">🔗 复制安装链接</button>
     </div>
-    <p class="hint">点击安装后 Tampermonkey 会弹出确认框。<b>如果看到一堆代码</b>，说明还没装油猴。</p>
+    <p class="hint">点击安装后 Tampermonkey 会弹出确认框。<b>如果看到一堆代码</b>，说明还没装油猴 —— 看下面的教程。</p>
   </div>
 
+  <!-- ========== 安装教程 ========== -->
+  <section id="guide" class="reveal">
+    <h2><span class="dot"></span>安装教程</h2>
+    <p class="sec-sub">三步搞定，第一次装的话跟着走就行。</p>
+
+    <div class="tabs" id="tabs">
+      <button data-os="win" class="on">Windows</button>
+      <button data-os="mac">macOS</button>
+      <button data-os="android">Android</button>
+    </div>
+
+    <div class="steps" id="steps"></div>
+  </section>
+
   <!-- ========== 支持的站点 ========== -->
-  <section>
+  <section id="sites" class="reveal">
     <h2><span class="dot"></span>支持的站点</h2>
-    <p class="sec-sub">其他网站不显示按钮，不干扰正常浏览。</p>
+    <p class="sec-sub">其他网站不显示按钮，不干扰正常浏览。每个功能点开看用法。</p>
 
     <div class="site">
-      <div class="ic">🎬</div>
-      <div class="tx">
-        <b>萌玩ACG</b>
-        <span>会员资源一键解析直链，跳过中转页</span>
+      <div class="site-hd">
+        <div class="ic">🎬</div>
+        <div class="tx">
+          <b>萌玩ACG</b>
+          <span>会员资源一键解析直链，跳过中转页</span>
+        </div>
+        <span class="tag">自动识别</span>
       </div>
-      <span class="tag">自动识别</span>
+      <details class="howto">
+        <summary>怎么用</summary>
+        <div class="bd">
+          <ol>
+            <li>登录萌玩ACG，打开任意资源帖</li>
+            <li>点右上角头像球 → 选「萌玩ACG」</li>
+            <li>脚本自动解析出会员资源的下载直链，点即可下</li>
+          </ol>
+          <div class="note">部分资源需要<b>登录态</b>才能解析；直链有时效，过期重新解析一次。</div>
+        </div>
+      </details>
     </div>
 
     <div class="site">
-      <div class="ic">📖</div>
-      <div class="tx">
-        <b>搜书吧 / 任意 Discuz</b>
-        <span>页面上的附件一键转直链，支持批量</span>
+      <div class="site-hd">
+        <div class="ic">📖</div>
+        <div class="tx">
+          <b>搜书吧 / 任意 Discuz</b>
+          <span>页面上的附件一键转直链，支持批量</span>
+        </div>
+        <span class="tag">自动识别</span>
       </div>
-      <span class="tag">自动识别</span>
+      <details class="howto">
+        <summary>怎么用</summary>
+        <div class="bd">
+          <ol>
+            <li>搜索并打开任意<strong>有附件</strong>的小说帖子</li>
+            <li>点右上角头像球 → 选「搜书吧」</li>
+            <li>页面上的附件全部转成直链，可逐个下或批量下</li>
+          </ol>
+          <div class="note">必须在<b>帖子详情页</b>用。列表页没有附件，会提示「当前页没有附件」。</div>
+        </div>
+      </details>
     </div>
 
     <div class="site">
-      <div class="ic">🏮</div>
-      <div class="tx">
-        <b>尚香书院</b>
-        <span>每日签到 + 推广注册，一天最多约 70 金币</span>
+      <div class="site-hd">
+        <div class="ic">🏮</div>
+        <div class="tx">
+          <b>尚香书院</b>
+          <span>每日签到 + 推广注册，一天最多约 70 金钱</span>
+        </div>
+        <span class="tag">自动识别</span>
       </div>
-      <span class="tag">自动识别</span>
+      <details class="howto">
+        <summary>怎么用</summary>
+        <div class="bd">
+          <ol>
+            <li><strong>签到</strong>：点头像球 → 尚香书院 → 「签到」，+2 金钱</li>
+            <li><strong>推广注册</strong>：填主号 uid → 点「开始一轮」，每轮 +8 金钱 +5 贡献</li>
+            <li>一轮跑完自动退出新号，可以直接点下一轮，最多 8 次/天</li>
+          </ol>
+          <div class="note r"><b>必须是游客态</b>（未登录）才能跑推广，因为自我推广站点不计入。开个无痕窗口最省事。</div>
+          <div class="note">站点按 <b>IP 去重</b> —— 同一 IP 永久只算一次推广。想多跑几轮，每轮之间换一次 IP（手机开关飞行模式最快）。</div>
+          <div class="note">注册成功后记得<b>立刻记下账密</b>，脚本会显示在日志里。</div>
+        </div>
+      </details>
     </div>
   </section>
 
   <!-- ========== 更新日志 ========== -->
-  <section>
+  <section id="changelog-sec" class="reveal">
     <h2><span class="dot"></span>更新日志</h2>
     <p class="sec-sub">每次发布自动同步到这里。</p>
     <div class="log" id="changelog">
@@ -199,48 +390,48 @@ footer a:hover{color:var(--accent)}
   </section>
 
   <!-- ========== 常见问题 ========== -->
-  <section>
+  <section id="faq" class="reveal">
     <h2><span class="dot"></span>常见问题</h2>
     <p class="sec-sub">装之前先看这几条。</p>
 
-    <details open>
+    <details class="faq" open>
       <summary>点安装后显示一堆代码，装不上</summary>
-      <p>说明没装油猴扩展。先点页面顶部的「先装油猴」，装好再回来点安装。</p>
+      <p>说明没装油猴扩展。先按上面「安装教程」装好 Tampermonkey，再回来点安装。</p>
     </details>
 
-    <details>
+    <details class="faq">
       <summary>提示「请更新后使用」但不给关闭</summary>
-      <p>这是<b>强制更新</b>机制：只要有新版本，旧版就不允许继续使用。点「立即更新」会自动覆盖安装，你的偏好设置不会丢。</p>
+      <p>这是<strong>强制更新</strong>机制：只要有新版本，旧版就不允许继续使用。点「立即更新」会自动覆盖安装，你的偏好设置不会丢。</p>
     </details>
 
-    <details>
+    <details class="faq">
       <summary>头像球不出现</summary>
       <p>按 <code>Alt + Shift + D</code> 手动唤出。如果还是没反应，去油猴面板检查脚本是否被禁用。</p>
     </details>
 
-    <details>
+    <details class="faq">
       <summary>尚香书院的「推广注册」跑不了</summary>
       <p>必须是<strong>游客态</strong>（未登录）才能跑，因为自我推广站点不计入。用法：开一个<strong>无痕窗口</strong>访问站点，或先点面板里的「退出登录」。</p>
     </details>
 
-    <details>
+    <details class="faq">
       <summary>怎么确认金币真的到账了</summary>
       <p>跑完注册后，用你的账号打开 <code>home.php?mod=spacecp&amp;ac=credit&amp;op=log</code>，看有没有「注册推广 金钱+8 贡献+5」的记录。</p>
     </details>
 
-    <details>
+    <details class="faq">
       <summary>为什么每天只能拿一次推广奖励</summary>
       <p>站点按 IP 去重 —— 同一个 IP 永久只算一次推广。想多跑几轮，每轮之间换一次 IP（手机开关飞行模式最方便）。</p>
     </details>
 
-    <details>
+    <details class="faq">
       <summary>会收集我的数据吗</summary>
       <p>不会。脚本不读取账号密码，不发送任何统计信息，所有解析和链接生成都在你的浏览器里完成。偏好设置只存在本地 localStorage。</p>
     </details>
   </section>
 
   <!-- ========== 免责说明 ========== -->
-  <section>
+  <section id="legal" class="reveal">
     <h2><span class="dot"></span>免责说明</h2>
     <p class="sec-sub">使用前请完整阅读。</p>
     <div class="warnbox y">⚠ 本脚本仅供技术测试与学习交流使用，禁止用于任何商业用途或非法目的。</div>
@@ -270,6 +461,109 @@ footer a:hover{color:var(--accent)}
 
   const $ = s => document.querySelector(s);
   const CDN = 'https://cdn.jsdelivr.net/gh/2068162897/grabkit@latest/GrabKit.user.js';
+
+  /* ==================== 安装教程数据 ==================== */
+  const GUIDE = {
+    win: [
+      { t: '装 Tampermonkey 扩展',
+        p: '打开 Chrome 应用商店搜索 <code>Tampermonkey</code>，或直接访问 <code>tampermonkey.net</code> 下载安装。装好后浏览器右上角会多一个黑色图标。',
+        shot: '截图：Chrome 应用商店里的 Tampermonkey' },
+      { t: '回到本页点「立即安装」',
+        p: '点页面顶部的 <strong>⬇ 立即安装</strong> 按钮。Tampermonkey 会弹出一个确认框，点「安装」。',
+        shot: '截图：Tampermonkey 的安装确认框' },
+      { t: '打开支持的站点用起来',
+        p: '访问萌玩ACG / 搜书吧 / 尚香书院，页面右侧会出现头像悬浮球，点它就能看到当前站点可用的功能。',
+        shot: '截图：头像球展开后的功能菜单' }
+    ],
+    mac: [
+      { t: '装 Tampermonkey 扩展',
+        p: 'Safari 用户去 App Store 搜 <code>Tampermonkey</code>；Chrome / Edge 用户走各自的扩展商店。装好后需要到「设置 → 扩展」里<strong>允许它运行</strong>。',
+        shot: '截图：Safari 的扩展授权界面' },
+      { t: '回到本页点「立即安装」',
+        p: '点 <strong>⬇ 立即安装</strong>，在弹窗里确认。Safari 可能需要你在扩展设置里再点一次「允许」。',
+        shot: '截图：安装确认' },
+      { t: '打开支持的站点用起来',
+        p: '访问支持的站点，右侧出现头像悬浮球即成功。',
+        shot: '截图：头像球菜单' }
+    ],
+    android: [
+      { t: '装一个支持扩展的浏览器',
+        p: '安卓自带浏览器不支持油猴。推荐 <code>狐猴浏览器</code>（国内可直接用）、<code>Kiwi Browser</code> 或 <code>Edge Canary</code>。装好后打开它。',
+        shot: '截图：狐猴浏览器应用页' },
+      { t: '在浏览器里装 Tampermonkey',
+        p: '在这个浏览器里访问 <code>tampermonkey.net</code> 安装扩展，或从浏览器的扩展商店搜索安装。',
+        shot: '截图：手机上的 Tampermonkey' },
+      { t: '用这个浏览器打开本页安装',
+        p: '用刚装好的浏览器打开本页，点 <strong>⬇ 立即安装</strong> → 确认。之后访问站点时记得都用这个浏览器。',
+        shot: '截图：手机上的安装确认' }
+    ]
+  };
+
+  function renderGuide(os) {
+    const box = $('#steps');
+    box.innerHTML = GUIDE[os].map((s, i) => (
+      '<div class="step">' +
+        '<div class="no">' + (i + 1) + '</div>' +
+        '<div class="bd">' +
+          '<b>' + s.t + '</b>' +
+          '<p>' + s.p + '</p>' +
+          '<div class="shot" data-shot="' + i + '">' +
+            '<img src="./img/step' + (i + 1) + '.png" alt="" loading="lazy">' +
+            '<span class="ph">' + s.shot + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    )).join('');
+
+    /* 图片加载失败 → 降级成占位框 */
+    box.querySelectorAll('.shot img').forEach(img => {
+      const wrap = img.parentNode;
+      const fail = () => { wrap.classList.add('noimg'); img.remove(); };
+      img.addEventListener('error', fail);
+      if (img.complete && img.naturalWidth === 0) fail();
+    });
+  }
+
+  $('#tabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-os]');
+    if (!b) return;
+    $('#tabs').querySelectorAll('button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    renderGuide(b.dataset.os);
+  });
+
+  /* ==================== 滚动高亮导航 ==================== */
+  const NAV_MAP = [
+    ['#guide', '#guide'],
+    ['#sites', '#sites'],
+    ['#changelog', '#changelog-sec'],
+    ['#faq', '#faq']
+  ];
+  function syncNav() {
+    const y = scrollY + 120;
+    let cur = null;
+    for (const [href, sel] of NAV_MAP) {
+      const el = document.querySelector(sel);
+      if (el && el.offsetTop <= y) cur = href;
+    }
+    document.querySelectorAll('#navLinks a').forEach(a => {
+      a.classList.toggle('on', a.getAttribute('href') === cur);
+    });
+  }
+  addEventListener('scroll', syncNav, { passive: true });
+  syncNav();
+
+  /* ==================== 进入视口淡入 ==================== */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -60px 0px', threshold: 0.06 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+
+  /* ==================== 版本 / 更新日志 ==================== */
 
   /* 带缓存穿透的 fetch；失败返回 null */
   async function jget(url) {
@@ -364,7 +658,6 @@ footer a:hover{color:var(--accent)}
 
   function renderItem(e, isNew) {
     const items = (e.items || []).map(t => '<li>' + esc(t) + '</li>').join('');
-    const sameAsCurrent = false;
     return '<div class="item' + (isNew ? ' new' : '') + '">' +
       '<div class="hd">' +
         '<span class="v">v' + esc(e.v || '?') + '</span>' +
@@ -395,6 +688,8 @@ footer a:hover{color:var(--accent)}
   });
 
   /* 启动 */
+  renderGuide('win');
+
   (async () => {
     const info = await loadVersion();
     renderVersion(info);

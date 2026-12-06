@@ -1,3 +1,7 @@
 # 鏈贩娣嗘簮鐮侊紝缁濅笉鍙戝竷
 *.debug.user.js
 private/
+
+# 本地备份
+index.backup.html
+img/*.psd
