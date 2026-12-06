@@ -344,8 +344,10 @@ footer a:hover{color:var(--accent)}
           <ol>
             <li>登录萌玩ACG，打开任意资源帖</li>
             <li>点右上角头像球 → 选「萌玩ACG」</li>
-            <li>脚本自动解析出会员资源的下载直链，点即可下</li>
+            <li>面板列出所有版本（PC / 安卓 / iOS），点「下载」直接拿直链</li>
+            <li>要全部的话点「全部下载」，或用「切换线路」换源</li>
           </ol>
+          <div class="shot"><img src="img/demo-mplay.jpg" alt="" loading="lazy"></div>
           <div class="note">部分资源需要<b>登录态</b>才能解析；直链有时效，过期重新解析一次。</div>
         </div>
       </details>
@@ -390,6 +392,7 @@ footer a:hover{color:var(--accent)}
             <li><strong>推广注册</strong>：填主号 uid → 点「开始一轮」，每轮 +8 金钱 +5 贡献</li>
             <li>一轮跑完自动退出新号，可以直接点下一轮，最多 8 次/天</li>
           </ol>
+          <div class="shot"><img src="img/demo-sxsy.jpg" alt="" loading="lazy"></div>
           <div class="note r"><b>必须是游客态</b>（未登录）才能跑推广，因为自我推广站点不计入。开个无痕窗口最省事。</div>
           <div class="note">站点按 <b>IP 去重</b> —— 同一 IP 永久只算一次推广。想多跑几轮，每轮之间换一次 IP（手机开关飞行模式最快）。</div>
           <div class="note">注册成功后记得<b>立刻记下账密</b>，脚本会显示在日志里。</div>
@@ -485,24 +488,26 @@ footer a:hover{color:var(--accent)}
     win: [
       { t: '打开 Edge 扩展商店',
         p: '点浏览器右上角的 <code>…</code> → <code>扩展</code> → <code>获取 Microsoft Edge 扩展</code>。',
-        img: 'img/step1.png',
+        img: 'img/step1.jpg',
         shot: '截图：菜单 → 扩展 → 获取 Microsoft Edge 扩展' },
       { t: '搜索「油猴」，安装「篡改猴」',
         p: '商店里 Tampermonkey 的中文名叫 <strong>篡改猴</strong>，搜 <code>油猴</code> 或 <code>篡改猴</code> 都能找到。点「获取」。',
-        img: 'img/step2.png',
+        img: 'img/step2.jpg',
         dl: [
           { t: '⬇ 直达扩展页', u: 'https://microsoftedge.microsoft.com/addons/detail/iikmkjmpaadaobahmlehplekmpdbfgji' }
         ],
         shot: '截图：搜索结果显示篡改猴' },
       { t: '确认已启用',
         p: '地址栏输入 <code>edge://extensions</code>，看到「篡改猴」的开关是蓝色（已开启）就成功了。',
-        img: 'img/step3.png',
+        img: 'img/step3.jpg',
         shot: '截图：edge://extensions 里的篡改猴' },
       { t: '回到本页点「立即安装」',
-        p: '点页面顶部的 <strong>⬇ 立即安装</strong>。Tampermonkey 会弹确认框，点「安装」。',
-        shot: '截图：Tampermonkey 的安装确认框' },
+        p: '点页面顶部的 <strong>⬇ 立即安装</strong>。Tampermonkey 会弹确认页，点右下角的「安装」（如果之前装过，按钮会显示「重新安装」）。',
+        img: 'img/step4.jpg',
+        shot: '截图：Tampermonkey 的安装确认页' },
       { t: '打开支持的站点用起来',
         p: '访问萌玩ACG / 搜书吧 / 尚香书院，右侧会出现头像悬浮球，点它就能看到当前站点可用的功能。',
+        img: 'img/step5.jpg',
         shot: '截图：头像球展开后的功能菜单' }
     ],
     mac: [
