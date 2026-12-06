@@ -143,15 +143,15 @@ h2 .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shad
   font:12.2px ui-monospace,Consolas,monospace;word-break:break-all}
 
 /* 截图位：有图显示成 16:9，没图就收缩成一条占位提示 */
+/* 截图位：按原图比例显示，不裁切 */
 .shot{margin-top:10px;border-radius:11px;overflow:hidden;border:1px solid var(--line);
-  background:rgba(0,0,0,.35);position:relative;aspect-ratio:16/9;max-height:320px}
-/* 绝对定位铺满：grid 居中会让 <img> 不拉伸，两边留空 */
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  background:#070a12;position:relative}
+.shot img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;background:#070a12}
 .shot .ph{position:absolute;inset:0;display:none;place-items:center;color:#5a6785;
   font-size:11.5px;text-align:center;padding:0 16px;
   font-family:ui-monospace,Consolas,monospace;line-height:1.55}
 .shot.noimg .ph{display:grid}
-.shot.noimg{aspect-ratio:auto;height:52px;border-style:dashed;background:rgba(255,255,255,.015)}
+.shot.noimg{height:52px;border-style:dashed;background:rgba(255,255,255,.015)}
 
 /* ============ 站点卡 ============ */
 .site{border:1px solid var(--line);background:rgba(255,255,255,.028);border-radius:var(--r);
@@ -313,7 +313,7 @@ footer a:hover{color:var(--accent)}
   <!-- ========== 安装教程 ========== -->
   <section id="guide" class="reveal">
     <h2><span class="dot"></span>安装教程</h2>
-    <p class="sec-sub">三步搞定，第一次装的话跟着走就行。</p>
+    <p class="sec-sub">跟着走一遍就好，装一次以后都不用再装。</p>
 
     <div class="tabs" id="tabs">
       <button data-os="win" class="on">Windows</button>
@@ -483,20 +483,26 @@ footer a:hover{color:var(--accent)}
   /* ==================== 安装教程数据 ==================== */
   const GUIDE = {
     win: [
-      { t: '装 Tampermonkey 扩展',
-        p: '点下面的按钮打开扩展商店，点「添加至 Chrome」。装好后浏览器右上角会多一个黑色图标。',
+      { t: '打开 Edge 扩展商店',
+        p: '点浏览器右上角的 <code>…</code> → <code>扩展</code> → <code>获取 Microsoft Edge 扩展</code>。',
+        img: 'img/step1.png',
+        shot: '截图：菜单 → 扩展 → 获取 Microsoft Edge 扩展' },
+      { t: '搜索「油猴」，安装「篡改猴」',
+        p: '商店里 Tampermonkey 的中文名叫 <strong>篡改猴</strong>，搜 <code>油猴</code> 或 <code>篡改猴</code> 都能找到。点「获取」。',
+        img: 'img/step2.png',
         dl: [
-          { t: '⬇ Chrome 应用商店', u: 'https://chromewebstore.google.com/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo' },
-          { t: 'Edge 加载项', u: 'https://microsoftedge.microsoft.com/addons/detail/iikmkjmpaadaobahmlehplekmpdbfgji', alt: 1 },
-          { t: 'Firefox 附加组件', u: 'https://addons.mozilla.org/firefox/addon/tampermonkey/', alt: 1 },
-          { t: '官方网站', u: 'https://www.tampermonkey.net/', alt: 1 }
+          { t: '⬇ 直达扩展页', u: 'https://microsoftedge.microsoft.com/addons/detail/iikmkjmpaadaobahmlehplekmpdbfgji' }
         ],
-        shot: '截图：Chrome 应用商店里的 Tampermonkey' },
+        shot: '截图：搜索结果显示篡改猴' },
+      { t: '确认已启用',
+        p: '地址栏输入 <code>edge://extensions</code>，看到「篡改猴」的开关是蓝色（已开启）就成功了。',
+        img: 'img/step3.png',
+        shot: '截图：edge://extensions 里的篡改猴' },
       { t: '回到本页点「立即安装」',
-        p: '点页面顶部的 <strong>⬇ 立即安装</strong> 按钮。Tampermonkey 会弹出一个确认框，点「安装」。',
+        p: '点页面顶部的 <strong>⬇ 立即安装</strong>。Tampermonkey 会弹确认框，点「安装」。',
         shot: '截图：Tampermonkey 的安装确认框' },
       { t: '打开支持的站点用起来',
-        p: '访问萌玩ACG / 搜书吧 / 尚香书院，页面右侧会出现头像悬浮球，点它就能看到当前站点可用的功能。',
+        p: '访问萌玩ACG / 搜书吧 / 尚香书院，右侧会出现头像悬浮球，点它就能看到当前站点可用的功能。',
         shot: '截图：头像球展开后的功能菜单' }
     ],
     mac: [
@@ -504,7 +510,7 @@ footer a:hover{color:var(--accent)}
         p: 'Chrome / Edge 用户走下面的扩展商店。Safari 用户去 App Store 搜 <code>Tampermonkey</code> 安装，装好到「设置 → 扩展」里<strong>勾选允许</strong>。',
         dl: [
           { t: '⬇ Chrome 应用商店', u: 'https://chromewebstore.google.com/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo' },
-          { t: 'Firefox 附加组件', u: 'https://addons.mozilla.org/firefox/addon/tampermonkey/', alt: 1 },
+          { t: 'Edge 加载项', u: 'https://microsoftedge.microsoft.com/addons/detail/iikmkjmpaadaobahmlehplekmpdbfgji', alt: 1 },
           { t: 'Safari 版（App Store）', u: 'https://apps.apple.com/app/tampermonkey/id1482490089', alt: 1 }
         ],
         shot: '截图：Safari 的扩展授权界面' },
@@ -524,7 +530,7 @@ footer a:hover{color:var(--accent)}
         ],
         shot: '截图：狐猴浏览器应用页' },
       { t: '在浏览器里装 Tampermonkey',
-        p: '在这个浏览器里访问 tampermonkey.net 安装扩展，或从浏览器的扩展商店搜索安装。',
+        p: '在这个浏览器里访问 <code>tampermonkey.net</code> 安装扩展，或从浏览器的扩展商店搜索「油猴」。',
         dl: [
           { t: '⬇ tampermonkey.net', u: 'https://www.tampermonkey.net/' }
         ],
@@ -548,13 +554,15 @@ footer a:hover{color:var(--accent)}
               d.t + '</a>'
           ).join('') + '</div>' : '') +
           '<div class="shot" data-shot="' + i + '">' +
-            '<img src="./img/step' + (i + 1) + '.png" alt="" loading="lazy">' +
+            (s.img ? '<img src="' + s.img + '" alt="" loading="lazy">' : '') +
             '<span class="ph">' + s.shot + '</span>' +
           '</div>' +
         '</div>' +
       '</div>'
     )).join('');
 
+    /* 没配图的步骤直接显示占位条 */
+    box.querySelectorAll('.shot').forEach(w => { if (!w.querySelector('img')) w.classList.add('noimg'); });
     /* 图片加载失败 → 降级成占位框 */
     box.querySelectorAll('.shot img').forEach(img => {
       const wrap = img.parentNode;
