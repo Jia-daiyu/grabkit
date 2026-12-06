@@ -87,6 +87,19 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#9aa0ff,#5ce1e6);
 .btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.09);color:#fff}
 .hint{margin-top:var(--s2);font-size:13px;color:var(--dim)}
 .hint b{color:var(--warn)}
+.tm-link{color:#9aa0ff;text-decoration:none;font-weight:600;border-bottom:1px solid rgba(154,160,255,.35);
+  padding-bottom:1px;transition:color .16s,border-color .16s}
+.tm-link:hover{color:#c8cfff;border-color:#c8cfff}
+
+/* 教程里的下载链接按钮 */
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dl a{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;
+  text-decoration:none;padding:8px 14px;border-radius:9px;
+  background:rgba(124,131,255,.14);border:1px solid rgba(124,131,255,.34);color:#c8cfff;
+  transition:.16s}
+.dl a:hover{background:rgba(124,131,255,.26);color:#fff;transform:translateY(-1px)}
+.dl a.alt{background:rgba(255,255,255,.05);border-color:var(--line);color:#a9b6cf}
+.dl a.alt:hover{background:rgba(255,255,255,.1);color:#fff}
 
 /* ============ 通用 ============ */
 section{margin:var(--s6) 0;scroll-margin-top:76px}
@@ -131,12 +144,13 @@ h2 .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shad
 
 /* 截图位：有图显示成 16:9，没图就收缩成一条占位提示 */
 .shot{margin-top:10px;border-radius:11px;overflow:hidden;border:1px solid var(--line);
-  background:rgba(0,0,0,.3);position:relative;aspect-ratio:16/9;max-height:300px;
-  display:grid;place-items:center}
-.shot img{width:100%;height:100%;object-fit:cover;display:block}
-.shot .ph{display:none;color:#5a6785;font-size:11.5px;text-align:center;padding:0 16px;
+  background:rgba(0,0,0,.35);position:relative;aspect-ratio:16/9;max-height:320px}
+/* 绝对定位铺满：grid 居中会让 <img> 不拉伸，两边留空 */
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shot .ph{position:absolute;inset:0;display:none;place-items:center;color:#5a6785;
+  font-size:11.5px;text-align:center;padding:0 16px;
   font-family:ui-monospace,Consolas,monospace;line-height:1.55}
-.shot.noimg .ph{display:block}
+.shot.noimg .ph{display:grid}
 .shot.noimg{aspect-ratio:auto;height:52px;border-style:dashed;background:rgba(255,255,255,.015)}
 
 /* ============ 站点卡 ============ */
@@ -241,7 +255,7 @@ footer a:hover{color:var(--accent)}
   .meta .m+.m{border-left:0;border-top:1px solid var(--line);width:100%;justify-content:center}
   .site .tag{display:none}
   .step{padding:14px;gap:12px}
-  .shot{max-height:200px}
+  .shot{max-height:220px}
   .shot.noimg{height:46px}
   .step .no{width:26px;height:26px;border-radius:8px;font-size:12px}
   h2{font-size:18px}
@@ -289,7 +303,11 @@ footer a:hover{color:var(--accent)}
       <a class="btn btn-primary" id="install" href="GrabKit.user.js">⬇ 立即安装</a>
       <button class="btn btn-ghost" id="copyBtn">🔗 复制安装链接</button>
     </div>
-    <p class="hint">点击安装后 Tampermonkey 会弹出确认框。<b>如果看到一堆代码</b>，说明还没装油猴 —— 看下面的教程。</p>
+    <p class="hint">点击安装后 Tampermonkey 会弹出确认框。<b>如果看到一堆代码</b>，说明还没装油猴。</p>
+    <p class="hint" style="margin-top:10px">
+      还没装油猴？
+      <a class="tm-link" href="https://chromewebstore.google.com/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo" target="_blank" rel="noopener">先装 Tampermonkey →</a>
+    </p>
   </div>
 
   <!-- ========== 安装教程 ========== -->
@@ -466,7 +484,13 @@ footer a:hover{color:var(--accent)}
   const GUIDE = {
     win: [
       { t: '装 Tampermonkey 扩展',
-        p: '打开 Chrome 应用商店搜索 <code>Tampermonkey</code>，或直接访问 <code>tampermonkey.net</code> 下载安装。装好后浏览器右上角会多一个黑色图标。',
+        p: '点下面的按钮打开扩展商店，点「添加至 Chrome」。装好后浏览器右上角会多一个黑色图标。',
+        dl: [
+          { t: '⬇ Chrome 应用商店', u: 'https://chromewebstore.google.com/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo' },
+          { t: 'Edge 加载项', u: 'https://microsoftedge.microsoft.com/addons/detail/iikmkjmpaadaobahmlehplekmpdbfgji', alt: 1 },
+          { t: 'Firefox 附加组件', u: 'https://addons.mozilla.org/firefox/addon/tampermonkey/', alt: 1 },
+          { t: '官方网站', u: 'https://www.tampermonkey.net/', alt: 1 }
+        ],
         shot: '截图：Chrome 应用商店里的 Tampermonkey' },
       { t: '回到本页点「立即安装」',
         p: '点页面顶部的 <strong>⬇ 立即安装</strong> 按钮。Tampermonkey 会弹出一个确认框，点「安装」。',
@@ -477,10 +501,15 @@ footer a:hover{color:var(--accent)}
     ],
     mac: [
       { t: '装 Tampermonkey 扩展',
-        p: 'Safari 用户去 App Store 搜 <code>Tampermonkey</code>；Chrome / Edge 用户走各自的扩展商店。装好后需要到「设置 → 扩展」里<strong>允许它运行</strong>。',
+        p: 'Chrome / Edge 用户走下面的扩展商店。Safari 用户去 App Store 搜 <code>Tampermonkey</code> 安装，装好到「设置 → 扩展」里<strong>勾选允许</strong>。',
+        dl: [
+          { t: '⬇ Chrome 应用商店', u: 'https://chromewebstore.google.com/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo' },
+          { t: 'Firefox 附加组件', u: 'https://addons.mozilla.org/firefox/addon/tampermonkey/', alt: 1 },
+          { t: 'Safari 版（App Store）', u: 'https://apps.apple.com/app/tampermonkey/id1482490089', alt: 1 }
+        ],
         shot: '截图：Safari 的扩展授权界面' },
       { t: '回到本页点「立即安装」',
-        p: '点 <strong>⬇ 立即安装</strong>，在弹窗里确认。Safari 可能需要你在扩展设置里再点一次「允许」。',
+        p: '点 <strong>⬇ 立即安装</strong>，在弹窗里确认。Safari 可能需要在扩展设置里再点一次「允许」。',
         shot: '截图：安装确认' },
       { t: '打开支持的站点用起来',
         p: '访问支持的站点，右侧出现头像悬浮球即成功。',
@@ -489,12 +518,19 @@ footer a:hover{color:var(--accent)}
     android: [
       { t: '装一个支持扩展的浏览器',
         p: '安卓自带浏览器不支持油猴。推荐 <code>狐猴浏览器</code>（国内可直接用）、<code>Kiwi Browser</code> 或 <code>Edge Canary</code>。装好后打开它。',
+        dl: [
+          { t: '狐猴浏览器官网', u: 'https://lemurbrowser.com/' },
+          { t: 'Kiwi Browser', u: 'https://kiwibrowser.com/', alt: 1 }
+        ],
         shot: '截图：狐猴浏览器应用页' },
       { t: '在浏览器里装 Tampermonkey',
-        p: '在这个浏览器里访问 <code>tampermonkey.net</code> 安装扩展，或从浏览器的扩展商店搜索安装。',
+        p: '在这个浏览器里访问 tampermonkey.net 安装扩展，或从浏览器的扩展商店搜索安装。',
+        dl: [
+          { t: '⬇ tampermonkey.net', u: 'https://www.tampermonkey.net/' }
+        ],
         shot: '截图：手机上的 Tampermonkey' },
       { t: '用这个浏览器打开本页安装',
-        p: '用刚装好的浏览器打开本页，点 <strong>⬇ 立即安装</strong> → 确认。之后访问站点时记得都用这个浏览器。',
+        p: '用刚装好的浏览器打开本页，点 <strong>⬇ 立即安装</strong> → 确认。之后访问站点都用这个浏览器。',
         shot: '截图：手机上的安装确认' }
     ]
   };
@@ -507,6 +543,10 @@ footer a:hover{color:var(--accent)}
         '<div class="bd">' +
           '<b>' + s.t + '</b>' +
           '<p>' + s.p + '</p>' +
+          (s.dl ? '<div class="dl">' + s.dl.map(d =>
+            '<a href="' + d.u + '" target="_blank" rel="noopener"' + (d.alt ? ' class="alt"' : '') + '>' +
+              d.t + '</a>'
+          ).join('') + '</div>' : '') +
           '<div class="shot" data-shot="' + i + '">' +
             '<img src="./img/step' + (i + 1) + '.png" alt="" loading="lazy">' +
             '<span class="ph">' + s.shot + '</span>' +
